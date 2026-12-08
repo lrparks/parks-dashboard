@@ -879,6 +879,36 @@
       "period": "202611",
       "division": "volunteer",
       "file": "pdfs/202611-volunteer.pdf"
+    },
+    {
+      "period": "202612",
+      "division": "admin",
+      "file": "pdfs/202612-admin.pdf"
+    },
+    {
+      "period": "202612",
+      "division": "operations",
+      "file": "pdfs/202612-operations.pdf"
+    },
+    {
+      "period": "202612",
+      "division": "recreation",
+      "file": "pdfs/202612-recreation.pdf"
+    },
+    {
+      "period": "202612",
+      "division": "safety",
+      "file": "pdfs/202612-safety.pdf"
+    },
+    {
+      "period": "202612",
+      "division": "volunteer",
+      "file": "pdfs/202612-volunteer.pdf"
+    },
+    {
+      "period": "202612",
+      "division": "reference",
+      "file": "pdfs/202612-reference-2027-schedule-draft.pdf"
     }
   ]
 }

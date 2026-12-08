@@ -8,7 +8,7 @@
       "type": "commission",
       "title": "December 2026 - Parks Commission Meeting",
       "youtube": null,
-      "agenda": null,
+      "agenda": "pdfs/202612-agenda.pdf",
       "minutes": null,
       "transcript": null
     },
@@ -22,7 +22,7 @@
       "note": "3rd Wednesday - Moved due to Veterans Day",
       "youtube": "oYFsYLsC0_I",
       "agenda": "pdfs/202611-agenda.pdf",
-      "minutes": null,
+      "minutes": "pdfs/202611-minutes.pdf",
       "transcript": "transcripts/202611_November 2026 - Parks Commission Meeting.txt"
     },
     {
@@ -445,7 +445,7 @@
       "youtube": "MbJacNO90gU",
       "agenda": "pdfs/202312-agenda.pdf",
       "minutes": "pdfs/202312-minutes.pdf",
-      "transcript": null,
+      "transcript": "transcripts/202312_December 2023 - Parks Commission Meeting.txt",
       "date": "2023-12-13",
       "time": "11:45",
       "location": "city-hall",
@@ -457,7 +457,7 @@
       "youtube": "PnsrnVXAumM",
       "agenda": "pdfs/202311-agenda.pdf",
       "minutes": "pdfs/202311-minutes.pdf",
-      "transcript": null,
+      "transcript": "transcripts/202311_LRPR Parks Commission - November 8, 2023.txt",
       "date": "2023-11-08",
       "time": "11:45",
       "location": "city-hall",
