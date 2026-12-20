@@ -98,6 +98,23 @@
                            "July", "August", "September", "October", "November", "December"];
         const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+        // Times in meetings.json are written "H:MM" without AM/PM. Hours 1 to 6
+        // are afternoon events (site visits at 4:00, 5:00); 12 is noon.
+        function timeParts(t) {
+            const [h, m] = (t || '12:00').split(':').map(Number);
+            return [(h >= 1 && h <= 6) ? h + 12 : h, m || 0];
+        }
+        function formatTime(t) {
+            if (!t) return 'Time not listed';
+            const [h, m] = timeParts(t);
+            return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+        }
+        function icsTime(t, addMinutes) {
+            const [h, m] = timeParts(t);
+            const total = h * 60 + m + (addMinutes || 0);
+            return String(Math.floor(total / 60)).padStart(2, '0') + String(total % 60).padStart(2, '0') + '00';
+        }
+
         // Load meetings from JSON
         async function loadMeetings() {
             try {
@@ -252,7 +269,7 @@
                             </div>
                             <div class="flex-1">
                                 <div class="font-medium text-gray-800">${dayName}, ${monthName} ${day}, ${year}</div>
-                                <div class="text-sm text-gray-500">${m.time || '11:45'} AM • ${loc.room || 'TBD'}</div>
+                                <div class="text-sm text-gray-500">${formatTime(m.time)} • ${loc.room || 'TBD'}</div>
                                 ${m.note ? `<div class="text-xs text-amber-600 mt-1">⚠️ ${m.note}</div>` : ''}
                             </div>
                         </div>
@@ -284,7 +301,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="text-gray-400">🕐</span>
-                    <span>${meeting.time || '11:45'} AM</span>
+                    <span>${formatTime(meeting.time)}</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="text-gray-400">📍</span>
@@ -328,8 +345,8 @@
             document.getElementById('modalContent').innerHTML = content;
             
             // Generate .ics calendar link
-            const startDate = meeting.date.replace(/-/g, '') + 'T114500';
-            const endDate = meeting.date.replace(/-/g, '') + 'T130000';
+            const startDate = meeting.date.replace(/-/g, '') + 'T' + icsTime(meeting.time);
+            const endDate = meeting.date.replace(/-/g, '') + 'T' + icsTime(meeting.time, 75);
             const icsContent = `BEGIN:VCALENDAR
 VERSION:2.0
 BEGIN:VEVENT
