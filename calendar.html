@@ -109,6 +109,12 @@
             const [h, m] = timeParts(t);
             return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
         }
+        // Today's date as YYYY-MM-DD in the visitor's own time zone
+        // (toISOString would use UTC and roll over at 6 pm Central)
+        function localToday() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
         function icsTime(t, addMinutes) {
             const [h, m] = timeParts(t);
             const total = h * 60 + m + (addMinutes || 0);
@@ -132,7 +138,16 @@
                 
                 // Initialize all filters as active
                 Object.keys(meetingTypes).forEach(type => activeFilters.add(type));
-                
+
+                // Open on the year of the next commission meeting, so the
+                // calendar moves to next year once this year's meetings are over
+                const nextMeeting = meetingsData
+                    .filter(m => m.type === 'commission' && m.date && m.date >= localToday())
+                    .sort((a, b) => a.date.localeCompare(b.date))[0];
+                if (nextMeeting) {
+                    currentYear = Math.max(currentYear, parseInt(nextMeeting.date.slice(0, 4), 10));
+                }
+
                 renderFilterPills();
                 renderCalendar();
             } catch (error) {
@@ -239,9 +254,8 @@
         }
 
         function renderUpcomingMeetings() {
-            const today = new Date();
-            const todayStr = today.toISOString().split('T')[0];
-            
+            const todayStr = localToday();
+
             // Get future meetings that match active filters
             const upcoming = meetingsData
                 .filter(m => m.date && m.date >= todayStr && activeFilters.has(m.type))
