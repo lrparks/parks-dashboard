@@ -99,7 +99,7 @@
                     <p class="text-gray-600 mt-1">Monitoring Progress on Parks & Recreation Strategic Goals (2025-2030)</p>
                     <p class="text-sm text-gray-500 mt-2">
                         <span id="report-period">Current Year: 2025</span> |
-                        <span id="last-updated">Last updated: Loading...</span>
+                        <span id="last-updated">Data as of: December 19, 2026 (saved copy of the KPI sheet)</span>
                     </p>
                 </div>
                 <div class="flex gap-2">
@@ -108,9 +108,6 @@
                     </button>
                     <button onclick="window.print()" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition text-sm">
                         Print
-                    </button>
-                    <button onclick="refreshData()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition text-sm">
-                        Refresh Data
                     </button>
                 </div>
             </div>
@@ -130,7 +127,7 @@
     <!-- Loading Indicator -->
     <div id="loading" class="max-w-6xl mx-auto px-4 py-8 text-center">
         <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"></div>
-        <p class="mt-4 text-gray-600">Loading KPI data from Google Sheets...</p>
+        <p class="mt-4 text-gray-600">Loading KPI data...</p>
     </div>
 
     <!-- Error Display -->
@@ -138,9 +135,6 @@
         <div class="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
             <p class="text-red-800 font-semibold">Error loading data</p>
             <p class="text-red-600 mt-2" id="error-message"></p>
-            <button onclick="refreshData()" class="mt-4 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition">
-                Retry
-            </button>
         </div>
     </div>
 
@@ -153,7 +147,7 @@
     <footer class="bg-gray-800 text-gray-300 py-6 px-4 mt-12">
         <div class="max-w-6xl mx-auto text-center text-sm">
             <p class="font-medium">Little Rock Parks & Recreation Commission</p>
-            <p class="mt-1 text-gray-400">Data sourced from Parks Commissioner Google Sheets</p>
+            <p class="mt-1 text-gray-400">Data: saved copy of the Parks Commissioner KPI sheet, December 19, 2026</p>
             <p class="mt-1 text-gray-400">
                 <a href="pdfs/202509-reference-strategic-plan.pdf" target="_blank">"Reference: Strategic Plan 2025-2030 (Pages 32-33)</a>
             </p>
@@ -162,6 +156,40 @@
             </p>
         </div>
     </footer>
+
+    <!-- KPI data: saved copy of the Parks Commissioner KPI sheet, December 19, 2026 -->
+    <script type="text/csv" id="kpi-data">
+KPI_ID,Category,KPI_Name,Unit,Baseline_2024,Year_2025,Year_2026,Year_2027,Year_2028,Year_2029,Year_2030,Five_Year_Goal,Notes
+1,Health & Well-Being,Fitness/Wellness Program Participation Growth,%,---,---,---,---,---,---,---,,
+2,Health & Well-Being,Mental Health Programs Offered,count,---,---,---,---,---,---,---,,
+3,Health & Well-Being,Mental Health Program Participants,count,---,---,---,---,---,---,---,,
+4,Health & Well-Being,Parks with Outdoor Fitness Equipment,%,---,---,---,---,---,---,---,,
+5,Health & Well-Being,Parks with Designated Quiet Spaces,%,---,---,---,---,---,---,---,,
+6,Environmental Resilience,Parks with Native Landscaping,count,---,---,---,---,---,---,---,,
+7,Environmental Resilience,Parks with Certified Bird/Wildlife Habitats,count,---,---,---,---,---,---,---,1,
+8,Environmental Resilience,Facilities with Recycling Programs,%,---,---,---,---,---,---,---,50% by 2025,
+9,Environmental Resilience,Facilities with Composting Programs,%,---,---,---,---,---,---,---,,
+10,Environmental Resilience,Urban Tree Canopy Coverage Growth,%,---,---,---,---,---,---,---,20% in targeted zone,
+11,Equity & Accessibility,Underserved Neighborhoods with Improved Park Access,%,---,---,---,---,---,---,---,,
+12,Equity & Accessibility,Accessibility Audits Conducted,count,---,---,---,---,---,---,---,50% facilities by 2028,
+13,Equity & Accessibility,Accessibility Barriers Removed,count,---,---,---,---,---,---,---,,
+14,Equity & Accessibility,Sensory-Friendly Events Held,count,---,---,---,---,---,---,---,,
+15,Equity & Accessibility,Inclusive Programs Offered,count,---,---,---,---,---,---,---,,
+16,Outdoor Recreation,Trail/Greenway Miles Developed or Improved,miles,---,---,---,---,---,---,---,,
+17,Outdoor Recreation,Water-Based Recreation Participation Growth,%,---,---,---,---,---,---,---,,
+18,Outdoor Recreation,Adventure Recreation Participation Growth,%,---,---,---,---,---,---,---,,
+19,Outdoor Recreation,Leave No Trace Workshops Held,count,---,---,---,---,---,---,---,,
+20,Outdoor Recreation,Leave No Trace Workshop Participants,count,---,---,---,---,---,---,---,,
+21,Partnerships & Engagement,New Partnerships Established,count,---,---,---,---,---,---,---,,
+22,Partnerships & Engagement,Community Engagement Sessions Held,count,---,---,---,---,---,---,---,,
+23,Partnerships & Engagement,Volunteer Program Participants,count,---,---,---,---,---,---,---,,
+24,Partnerships & Engagement,Volunteer Hours Contributed,hours,---,---,---,---,---,---,---,,
+25,Marketing & Communications,Social Media Followers Growth,%,---,---,---,---,---,---,---,15-20% annually,
+26,Marketing & Communications,Social Media Engagement Growth,%,---,---,---,---,---,---,---,15-20% annually,
+27,Marketing & Communications,Multilingual Materials Produced,count,---,---,---,---,---,---,---,,
+28,Marketing & Communications,Visually Inclusive Materials Produced,count,---,---,---,---,---,---,---,,
+29,Marketing & Communications,Physical Outreach Campaigns Completed,count,---,---,---,---,---,---,---,,
+</script>
 
     <script>
         // Category configuration with colors
@@ -197,14 +225,6 @@
                 description: 'Outreach, social media, and inclusive communications'
             }
         };
-
-        // Google Sheets CSV URL
-        const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR7EssEYbL9FMH06UyzCUntYGlCm7xDd3fFdniFI9ELcD7PhdvFMgWor2VAY6yKtlkPnFeoUOOalrt7/pub?gid=597349438&single=true&output=csv';
-
-        // CORS proxy for local testing
-        const CORS_PROXY = 'https://corsproxy.io/?';
-        const USE_CORS_PROXY = window.location.protocol === 'file:';
-        const getUrl = (url) => USE_CORS_PROXY ? CORS_PROXY + encodeURIComponent(url) : url;
 
         // Store global data
         let globalKPIData = [];
@@ -429,8 +449,6 @@
                 container.appendChild(section);
             });
 
-            // Update last updated time
-            document.getElementById('last-updated').textContent = 'Last updated: ' + new Date().toLocaleString();
         }
 
         // Toggle category visibility
@@ -480,8 +498,8 @@
             document.body.removeChild(link);
         }
 
-        // Load data from Google Sheets
-        async function loadData() {
+        // Load data from the saved copy embedded in this page
+        function loadData() {
             const loading = document.getElementById('loading');
             const error = document.getElementById('error');
             const content = document.getElementById('content');
@@ -491,16 +509,11 @@
             content.classList.add('hidden');
 
             try {
-                const response = await fetch(getUrl(CSV_URL));
-                if (!response.ok) {
-                    throw new Error('Failed to fetch data: ' + response.statusText);
-                }
-
-                const text = await response.text();
+                const text = document.getElementById('kpi-data').textContent;
                 const data = parseCSV(text);
 
                 if (!data || data.length === 0) {
-                    throw new Error('No data received from Google Sheets');
+                    throw new Error('No KPI data found in the saved copy');
                 }
 
                 globalKPIData = data;
@@ -515,11 +528,6 @@
                 error.classList.remove('hidden');
                 document.getElementById('error-message').textContent = err.message;
             }
-        }
-
-        // Refresh data
-        function refreshData() {
-            loadData();
         }
 
         // Initialize on page load
